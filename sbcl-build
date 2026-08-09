@@ -1,0 +1,1 @@
+sbcl --load tofrac-standalone.lisp --eval "(sb-ext:save-lisp-and-die \"tofrac\" :executable t :toplevel #'mymain)"
