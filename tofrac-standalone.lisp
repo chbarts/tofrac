@@ -27,8 +27,10 @@
              (doit argv)))
         (t (doit argv))))
 
-
 (defun mymain ()
     #+clisp (main ext:*args*)
     #+sbcl  (main (cdr sb-ext:*posix-argv*))
-    #-(or sbcl clisp) (error "Unsupported implementation"))
+    #+miser (main (cdr miser-sys:*command-line*))
+    #-(or sbcl clisp miser) (error "Unsupported implementation"))
+
+#+miser (miser-exe:save-executable "tofrac" :toplevel 'mymain :level 3)
